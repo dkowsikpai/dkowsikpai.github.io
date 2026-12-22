@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kowsik &amp; Gowri | Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf4;--ink:#17352e;--green:#0f4a3c;--gold:#b88a24;--line:#e4dcc0;--card:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c241e;--ink:#f1ecd9;--green:#082019;--gold:#e0b650;--line:#2c4a40;--card:#12302a}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Mulish,system-ui,sans-serif}
+h1,h2,h3{font-family:'Yatra One',Georgia,serif;font-weight:400;line-height:1.2}
+header{background:var(--green);color:#fbf6e3;text-align:center;padding:72px 20px 56px}
+h1{font-size:clamp(3rem,12vw,6.5rem)}
+h1 span{display:block;font-size:.45em;color:#e0b650}
+header p{margin-top:16px;font-size:1.15rem}
+.kasavu{height:22px;background:linear-gradient(#b88a24 0 10px,transparent 10px 14px,#b88a24 14px 17px,transparent 17px 19px,#b88a24 19px)}
+nav{display:flex;justify-content:center;gap:24px;padding:14px;flex-wrap:wrap}
+a{color:inherit}
+main{max-width:920px;margin:auto;padding:0 20px 60px}
+section{padding-top:48px}
+h2{font-size:2rem;margin-bottom:20px;text-align:center}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.event{background:var(--card);border:1px solid var(--line);border-top:6px double var(--gold);padding:28px;text-align:center}
+.event h3{font-size:1.6rem}
+.date{font:2rem 'Yatra One',serif;color:var(--gold);margin:8px 0}
+.btn{display:inline-block;margin:12px 4px 0;padding:9px 16px;border:1px solid var(--gold);border-radius:4px;background:none;color:inherit;font:600 .9rem Mulish,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,.on{background:var(--gold);color:#17120a}
+iframe{width:100%;height:340px;border:1px solid var(--line)}
+.center{text-align:center}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap}
+.scroll{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--gold)}
+small{display:block;opacity:.75}
+.soon{text-align:center;padding:44px 10px;border:1px dashed var(--gold);margin-top:16px}
+footer{background:var(--green);color:#fbf6e3;text-align:center;padding:32px;font-family:'Yatra One',serif;font-size:1.3rem}
+
+:root{--bg:#fdfbf4;--ink:#2f3b30;--green:#eef1e2;--gold:#b98a2e;--line:#e5dfc8;--card:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17201a;--ink:#eee9d8;--green:#202c23;--gold:#dcb35c;--line:#3a4a3d;--card:#1e2921}}
+header{padding:40px 20px 0;background:var(--green);color:var(--ink)}
+h1{font-size:clamp(2.8rem,10vw,5rem)}
+h1 span,.om,h2{color:var(--gold)}
+.om{font-size:2.6rem;line-height:1.3}
+.mantra{margin:0 0 16px}
+.scene{display:block;width:100%;max-width:560px;margin:24px auto 0}
+.kasavu{height:8px;background:var(--gold)}
+nav,footer{background:var(--green);color:var(--ink)}
+.lotus{display:block;width:74px;margin:0 auto 6px}
+.event{border-radius:160px 160px 10px 10px;border:1px solid var(--gold);padding-top:36px}
+.event svg{width:64px;height:76px}
+.btn{border-radius:30px}
+iframe{border-radius:10px}
+
+.ic{width:18px!important;height:18px!important;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:10px 5px 0;padding:11px 20px;border:1px solid var(--gold);border-radius:40px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--gold);transition:transform .15s,box-shadow .15s}
+.btn:hover,.btn.on{background:linear-gradient(#f7d98a,#e5b445);color:#2b2008}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--gold)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn:focus-visible{outline:3px solid #6f9460;outline-offset:3px}
+nav{gap:0;padding:8px 8px 18px}
+</style>
+</head>
+<body>
+<header>
+  <div class="om">ॐ</div>
+  <p class="mantra">॥ श्री गणेशाय नमः ॥</p>
+  <h1>Kowsik <span>&amp;</span> Gowri</h1>
+  <p>With the blessings of the Almighty and our elders, we invite you to our wedding<br>Wednesday, 10 March 2027</p>
+  <p id="count"></p>
+  <svg class="scene" viewBox="0 0 560 200" role="img" aria-label="Wedding mandapam with banana plants and lamps"><path d="M140 62Q280-28 420 62Z" fill="#d9a441"/><circle cx="280" cy="14" r="7" fill="#b98a2e"/><g fill="#b98a2e"><rect x="136" y="60" width="288" height="9"/><rect x="146" y="68" width="10" height="132"/><rect x="404" y="68" width="10" height="132"/></g><circle cx="150" cy="72" r="6" fill="#f6cf52"/><circle cx="163" cy="88" r="6" fill="#f2a93b"/><circle cx="176" cy="94" r="6" fill="#f6cf52"/><circle cx="189" cy="88" r="6" fill="#f2a93b"/><circle cx="202" cy="72" r="6" fill="#f6cf52"/><circle cx="215" cy="72" r="6" fill="#f2a93b"/><circle cx="228" cy="88" r="6" fill="#f6cf52"/><circle cx="241" cy="94" r="6" fill="#f2a93b"/><circle cx="254" cy="88" r="6" fill="#f6cf52"/><circle cx="267" cy="72" r="6" fill="#f2a93b"/><circle cx="280" cy="72" r="6" fill="#f6cf52"/><circle cx="293" cy="88" r="6" fill="#f2a93b"/><circle cx="306" cy="94" r="6" fill="#f6cf52"/><circle cx="319" cy="88" r="6" fill="#f2a93b"/><circle cx="332" cy="72" r="6" fill="#f6cf52"/><circle cx="345" cy="72" r="6" fill="#f2a93b"/><circle cx="358" cy="88" r="6" fill="#f6cf52"/><circle cx="371" cy="94" r="6" fill="#f2a93b"/><circle cx="384" cy="88" r="6" fill="#f6cf52"/><circle cx="397" cy="72" r="6" fill="#f2a93b"/><circle cx="410" cy="72" r="6" fill="#f6cf52"/><g transform="translate(280 200)"><path d="M-42 0h84l-10-14h-64z" fill="#b98a2e"/><path d="M-22-14q-22-38 12-46h20q34 8 12 46z" fill="#c9803a"/><path d="M0-66q-34-8-36-30q26 4 36 30q10-26 36-30q-2 22-36 30" fill="#6f9460"/><circle cy="-76" r="14" fill="#9a6b3f"/></g><g transform="translate(90 200) scale(1 1)" fill="#6f9460"><path d="M0 0V-90" stroke="#8a9a55" stroke-width="7"/><path d="M0-85Q-55-130-62-70Q-30-95 0-85"/><path d="M0-85Q-20-165 22-150Q25-110 0-85"/><path d="M0-80Q45-125 55-75Q28-92 0-80"/></g><g transform="translate(470 200) scale(-1 1)" fill="#6f9460"><path d="M0 0V-90" stroke="#8a9a55" stroke-width="7"/><path d="M0-85Q-55-130-62-70Q-30-95 0-85"/><path d="M0-85Q-20-165 22-150Q25-110 0-85"/><path d="M0-80Q45-125 55-75Q28-92 0-80"/></g><g transform="translate(190 200)" fill="#c99a35"><path d="M-18 0h36l-12-10h-12z"/><rect x="-3" y="-62" width="6" height="54"/><path d="M-19-66h38q-19 18-38 0"/><path d="M0-92q11 14 0 23q-11-9 0-23" fill="#f59a23"/></g><g transform="translate(370 200)" fill="#c99a35"><path d="M-18 0h36l-12-10h-12z"/><rect x="-3" y="-62" width="6" height="54"/><path d="M-19-66h38q-19 18-38 0"/><path d="M0-92q11 14 0 23q-11-9 0-23" fill="#f59a23"/></g></svg>
+</header>
+<div class="kasavu"></div>
+<nav><a class="btn" href="#events"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C-4 10 6-1 12 7c6-8 16 3 0 13z"/></svg>Celebrations</a><a class="btn" href="#venue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-13a7 7 0 0114 0c0 6-7 13-7 13zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>Venue</a><a class="btn" href="#travel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v13H6zM6 10h12M9 13h.1M15 13h.1M8 16l-3 5M16 16l3 5"/></svg>Travel and stay</a></nav>
+<main>
+<section id="events">
+  <svg class="lotus" viewBox="-40 -34 80 40" aria-hidden="true"><g fill="#e59aa8" stroke="#c96f82"><path d="M0 0Q-38 0-38-18Q-12-20 0 0Q38 0 38-18Q12-20 0 0"/><path d="M0 0Q-30-10-22-28Q-4-20 0 0Q30-10 22-28Q4-20 0 0"/><path d="M0 0Q-16-18 0-33Q16-18 0 0"/></g></svg><h2>Mangala celebrations</h2>
+  <div class="events" id="cards"></div>
+</section>
+<section id="venue" class="center">
+  <svg class="lotus" viewBox="-40 -34 80 40" aria-hidden="true"><g fill="#e59aa8" stroke="#c96f82"><path d="M0 0Q-38 0-38-18Q-12-20 0 0Q38 0 38-18Q12-20 0 0"/><path d="M0 0Q-30-10-22-28Q-4-20 0 0Q30-10 22-28Q4-20 0 0"/><path d="M0 0Q-16-18 0-33Q16-18 0 0"/></g></svg><h2>Venue</h2>
+  <p>Madhurans Event Centre</p>
+  <iframe title="Map to Madhurans Event Centre" loading="lazy" src="https://maps.google.com/maps?q=9.6980034,76.3592576&z=16&output=embed"></iframe>
+  <a class="btn" href="https://maps.app.goo.gl/AzjCj1VcUkexbiew8" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-13a7 7 0 0114 0c0 6-7 13-7 13zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>Open in Google Maps</a>
+</section>
+<section id="travel">
+  <svg class="lotus" viewBox="-40 -34 80 40" aria-hidden="true"><g fill="#e59aa8" stroke="#c96f82"><path d="M0 0Q-38 0-38-18Q-12-20 0 0Q38 0 38-18Q12-20 0 0"/><path d="M0 0Q-30-10-22-28Q-4-20 0 0Q30-10 22-28Q4-20 0 0"/><path d="M0 0Q-16-18 0-33Q16-18 0 0"/></g></svg><h2>Travel and stay</h2>
+  <div class="tabs">
+    <button class="btn on" data-tab="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v13H6zM6 10h12M9 13h.1M15 13h.1M8 16l-3 5M16 16l3 5"/></svg>Trains</button>
+    <button class="btn" data-tab="bus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H4zM4 11h16M7 17v3M17 17v3"/></svg>Buses</button>
+    <button class="btn" data-tab="hotel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 00-3-3h-7v6M7 12h.1"/></svg>Hotels</button>
+  </div>
+  <div id="train" class="panel">
+    <div class="tabs">
+      <button class="btn on" data-dir="0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v13H6zM6 10h12M9 13h.1M15 13h.1M8 16l-3 5M16 16l3 5"/></svg>Bengaluru to Kerala</button>
+      <button class="btn" data-dir="1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v13H6zM6 10h12M9 13h.1M15 13h.1M8 16l-3 5M16 16l3 5"/></svg>Kerala to Bengaluru</button>
+    </div>
+    <div class="center"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?kgmid=%2Fm%2F0b55d7"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-13a7 7 0 0114 0c0 6-7 13-7 13zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>About Ernakulam</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?kgmid=%2Fg%2F1v96k6nn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7-7-13a7 7 0 0114 0c0 6-7 13-7 13zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>About Cherthala</a></div>
+    <div class="scroll"><table id="trains"></table></div>
+    <p class="center"><small>ERS / ERN: Ernakulam. SRTL: Cherthala. “~” means approximate. Please check timings and running days before booking.</small></p>
+  </div>
+  <div id="bus" class="panel soon" hidden><h3>Recommended buses</h3><p>Will come soon.</p></div>
+  <div id="hotel" class="panel soon" hidden><h3>Hotels</h3><p>Will come soon.</p></div>
+</section>
+</main>
+<div class="kasavu"></div>
+<footer>With love, Kowsik &amp; Gowri</footer>
+<script>
+const venue = "Madhurans Event Centre, https://maps.app.goo.gl/AzjCj1VcUkexbiew8";
+// Times are in UTC (IST minus 5:30)
+const events = [
+ {name:"Engagement", art:'<svg viewBox="0 0 64 76" fill="none" stroke="#b98a2e" stroke-width="4"><circle cx="23" cy="46" r="17"/><circle cx="41" cy="46" r="17"/><path d="M23 29l-7-9 7-8 7 8z" fill="#9fd0d8" stroke-width="2"/></svg>', sub:"Nischayathartham", date:"15 February 2027", time:"Monday, 3:00 pm to 4:00 pm", start:"20270215T093000Z", end:"20270215T103000Z"},
+ {name:"Wedding", art:'<svg viewBox="0 0 64 76" fill="none" stroke="#b98a2e" stroke-width="3"><path d="M6 4Q10 46 32 48Q54 46 58 4"/><path d="M32 48q-22 14 0 26q22-12 0-26z" fill="#e0b650"/><circle cx="32" cy="61" r="3" fill="#b98a2e"/></svg>', sub:"Vivaha Muhurtham", date:"10 March 2027", time:"Wednesday, 10:45 am to 11:45 am", start:"20270310T051500Z", end:"20270310T061500Z"}
+];
+const $ = s => document.querySelector(s);
+$("#cards").innerHTML = events.map((e,i) => {
+  const g = "https://calendar.google.com/calendar/render?" + new URLSearchParams({action:"TEMPLATE", text:`Kowsik & Gowri: ${e.name}`, dates:`${e.start}/${e.end}`, location:venue});
+  return `<article class="event">${e.art}<h3>${e.name}</h3><p>${e.sub}</p><p class="date">${e.date}</p><p>${e.time} IST</p>
+  <a class="btn" href="${g}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M12 13v5M9.500 15.500h5"/></svg>Add to Google Calendar</a>
+  <button class="btn" data-ics="${i}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4"/></svg>Apple / Outlook reminder</button></article>`;
+}).join("");
+
+function downloadIcs(e){
+  const alarm = t => ["BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reminder",`TRIGGER:${t}`,"END:VALARM"];
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//KowsikGowri//EN","BEGIN:VEVENT",
+    `UID:${e.start}@kowsik-gowri`,"DTSTAMP:20261222T000000Z",`DTSTART:${e.start}`,`DTEND:${e.end}`,
+    `SUMMARY:Kowsik & Gowri: ${e.name}`,`LOCATION:${venue.replace(/,/g,"\\,")}`,
+    ...alarm("-P1D"),...alarm("-PT2H"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = `${e.name.toLowerCase()}.ics`;
+  a.click();
+}
+
+// name | Bengaluru station | departure | Ernakulam arrival | Cherthala arrival | days
+const out = `26651 ERS Vande Bharat|KSR Bengaluru (SBC)|05:10|13:50 (ERS)|Ends at ERS|Daily except Wed
+16377 Ernakulam Intercity|KSR Bengaluru (SBC)|06:10|17:10 (ERS)|Ends at ERS|Daily
+12777 UBL–TVCN SF Exp|Banaswadi (BAND)|14:35|01:45 (ERN)|~02:55 (SRTL)|Wed
+16331 Mumbai–TVC Exp|KR Puram (KJM)|15:20|02:30 (ERS)|03:08 (SRTL)|Mon
+16561 YPR–TVCN AC Exp|Yesvantpur (YPR)|15:20|02:05 (ERN)|~03:15 (SRTL)|Thu
+16315 Mysuru–TVCN Exp|KSR Bengaluru (SBC)|16:35|04:10 (ERS)|04:48 (SRTL)|Daily
+16320 SMVB–TVCN Humsafar|SMVT Bengaluru (SMVB)|19:00|04:55 (ERN)|Via Kottayam|Thu, Sat
+12684 Ernakulam SF Exp|SMVT Bengaluru (SMVB)|19:00|06:00 (ERS)|Ends at ERS|Mon, Wed, Fri
+16526 Kanyakumari Exp|KSR Bengaluru (SBC)|20:10|07:10 (ERN)|Via Kottayam|Daily
+12257 YPR–TVCN Garib Rath|Yesvantpur (YPR)|20:45|~07:30 (ERN)|Via Kottayam|Tue, Thu, Sun`;
+// name | Cherthala departure | Ernakulam departure | Bengaluru arrival | station | days
+const back = `16332 TVC–Mumbai Exp|07:15 (SRTL)|08:20 (ERS)|19:50|KR Puram (KJM)|Sat
+16378 Ernakulam Intercity|Starts at ERS|09:05 (ERS)|21:00|KSR Bengaluru (SBC)|Daily
+26652 SBC Vande Bharat|Starts at ERS|14:20 (ERS)|23:00|KSR Bengaluru (SBC)|Daily except Wed
+12778 TVCN–UBL SF Exp|~15:20 (SRTL)|16:35 (ERN)|03:23|Banaswadi (BAND)|Thu
+16562 TVCN–YPR AC Exp|~15:20 (SRTL)|16:35 (ERN)|04:45|Yesvantpur (YPR)|Fri
+12683 ERS–SMVB SF Exp|Starts at ERS|16:50 (ERS)|03:55|SMVT Bengaluru (SMVB)|Mon, Wed, Sun
+16525 Kanyakumari Exp|Via Kottayam|17:40 (ERN)|07:00|KSR Bengaluru (SBC)|Daily
+16316 TVCN–Mysuru Exp|19:40 (SRTL)|20:35 (ERS)|08:20|KSR Bengaluru (SBC)|Daily
+12258 TVCN–YPR Garib Rath|Via Kottayam|21:00 (ERN)|09:45|Yesvantpur (YPR)|Mon, Wed, Fri
+16319 TVCN–SMVB Humsafar|Via Kottayam|21:45 (ERN)|09:45|SMVT Bengaluru (SMVB)|Fri, Sun`;
+const heads = [["Train","Board at","Departs","Ernakulam arrival","Cherthala arrival","Runs"],
+  ["Train","Cherthala departure","Ernakulam departure","Bengaluru arrival","Get off at","Runs"]];
+function showTrains(d){
+  $("#trains").innerHTML = "<tr>" + heads[d].map(h=>`<th>${h}</th>`).join("") + "</tr>" +
+    [out,back][d].split("\n").map(r => "<tr>" + r.split("|").map(c=>`<td>${c}</td>`).join("") + "</tr>").join("");
+}
+showTrains(0);
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if(!b) return;
+  if(b.dataset.ics) return downloadIcs(events[b.dataset.ics]);
+  b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
+  if(b.dataset.dir) showTrains(+b.dataset.dir);
+  if(b.dataset.tab) document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== b.dataset.tab);
+});
+
+const days = Math.ceil((new Date("2027-03-10T10:45:00+05:30") - Date.now()) / 864e5);
+if(days > 0) $("#count").textContent = `${days} days to go`;
+</script>
+</body>
+</html>
