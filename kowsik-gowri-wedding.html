@@ -62,10 +62,28 @@ iframe{border-radius:10px}
 .btn:active{transform:translateY(3px);box-shadow:none}
 .btn:focus-visible{outline:3px solid #6f9460;outline-offset:3px}
 nav{gap:0;padding:8px 8px 18px}
+
+:root[data-theme=light]{color-scheme:light;--bg:#fdfbf4;--ink:#2f3b30;--green:#eef1e2;--gold:#b98a2e;--line:#e5dfc8;--card:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#17201a;--ink:#eee9d8;--green:#202c23;--gold:#dcb35c;--line:#3a4a3d;--card:#1e2921}
+
+header{position:relative;padding-top:64px}
+#theme{position:absolute;top:14px;right:14px;width:62px;height:32px;padding:3px;border:1px solid var(--gold);border-radius:32px;background:var(--card);cursor:pointer}
+#theme span{display:block;width:24px;height:24px;border-radius:50%;background:#f6e3a8;font-size:14px;line-height:24px;transition:transform .25s}
+#theme[aria-checked=true] span{transform:translateX(30px);background:#3a4a3d}
+
+#theme span,#theme[aria-checked=true] span{background:#f4f1e6;position:relative}
+#theme span:after{content:"";position:absolute;top:2px;left:8px;width:15px;height:15px;border-radius:50%;box-shadow:-5px 4px 0 0 #1b2440}
+
+#theme[aria-checked=false] span:after{content:"☀";top:0;left:0;width:24px;height:24px;box-shadow:none;color:#e08a00;font:18px/24px serif;text-align:center}
+
+#count{display:flex;justify-content:center;gap:10px;margin-top:20px}
+#count span{width:74px;padding:8px 0;background:var(--card);border:1px solid var(--gold);border-radius:14px;font-size:.75rem}
+#count b{display:block;font:1.8rem 'Yatra One',serif;color:var(--gold)}
 </style>
 </head>
 <body>
 <header>
+  <button id="theme" type="button" role="switch" aria-label="Dark theme"><span></span></button>
   <div class="om">ॐ</div>
   <p class="mantra">॥ श्री गणेशाय नमः ॥</p>
   <h1>Kowsik <span>&amp;</span> Gowri</h1>
@@ -191,15 +209,32 @@ showTrains(0);
 
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button");
-  if(!b) return;
+  if(!b || b.id === "theme") return;
   if(b.dataset.ics) return downloadIcs(events[b.dataset.ics]);
   b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x===b));
   if(b.dataset.dir) showTrains(+b.dataset.dir);
   if(b.dataset.tab) document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== b.dataset.tab);
 });
 
-const days = Math.ceil((new Date("2027-03-10T10:45:00+05:30") - Date.now()) / 864e5);
-if(days > 0) $("#count").textContent = `${days} days to go`;
+const wedding = new Date("2027-03-10T10:45:00+05:30");
+function tick(){
+  const t = Math.floor((wedding - Date.now()) / 1000);
+  if(t <= 0){ $("#count").textContent = ""; return; }
+  const parts = {Days:t/86400, Hours:t/3600%24, Minutes:t/60%60, Seconds:t%60};
+  $("#count").innerHTML = Object.entries(parts).map(([k,v]) => `<span><b>${String(Math.floor(v)).padStart(2,"0")}</b>${k}</span>`).join("");
+}
+tick();
+setInterval(tick, 1000);
+
+const root = document.documentElement, toggle = $("#theme");
+let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+function setTheme(){
+  root.dataset.theme = dark ? "dark" : "light";
+  toggle.setAttribute("aria-checked", dark);
+  
+}
+toggle.addEventListener("click", () => { dark = !dark; setTheme(); });
+setTheme();
 </script>
 </body>
 </html>
